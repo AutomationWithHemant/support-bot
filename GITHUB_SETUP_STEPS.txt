@@ -1,0 +1,31 @@
+GITHUB SETUP - one time (do this before class)
+================================================
+Goal: get your bot on GitHub so Actions can run tests on every PR.
+
+STEP 1 - make a GitHub account (if you don't have one)
+  Go to github.com and sign up (free).
+
+STEP 2 - create a new repository
+  Click "+" -> New repository -> name it "support-bot" -> Create.
+
+STEP 3 - push your bot folder to it
+  In your support-bot folder, run these (one time):
+    git init
+    git add .
+    git commit -m "my RAG support bot"
+    git branch -M main
+    git remote add origin https://github.com/YOUR-NAME/support-bot.git
+    git push -u origin main
+
+  IMPORTANT: create a .gitignore file first so you DON'T upload secrets:
+    echo ".env" > .gitignore
+    echo "venv/" >> .gitignore
+
+STEP 4 - the workflow file
+  Make sure .github/workflows/test.yml is in your repo (it's in this pack).
+  Once pushed, GitHub runs it automatically.
+
+STEP 5 (optional) - add your API key as a Secret
+  Repo -> Settings -> Secrets and variables -> Actions -> New repository secret
+  Name: OPENAI_API_KEY   Value: your key
+  (Only needed if you enable the real eval block in test.yml)
